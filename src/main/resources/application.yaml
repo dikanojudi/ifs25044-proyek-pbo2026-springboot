@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: ifs25044-proyek-pbo2026-springboot-cvlens
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_DATABASE}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: never
+  devtools:
+    restart:
+      enabled: true
+      poll-interval: 1s
+      quiet-period: 400ms
+    liveload:
+      enabled: true
+
+server:
+  port: ${APP_PORT:${PORT:8080}}
+  # Kompresi gzip untuk JS/CSS/JSON: mempercepat FCP/LCP (skor performa Lighthouse)
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: text/html,text/css,application/javascript,text/javascript,application/json,image/svg+xml,application/manifest+json
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        name: CVLENSSESSION
+        http-only: true
+
+app:
+  root-username: ${ROOT_USERNAME:admin}
+  root-password: ${ROOT_PASSWORD:admin}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  openai:
+    endpoint: ${OPENAI_ENDPOINT:https://delcom.org/api/v1}
+    key: ${OPENAI_KEY:}
+    model: ${OPENAI_MODEL:}
+
+vaadin:
+  launch-browser: false
+  liveReload:
+    enabled: true

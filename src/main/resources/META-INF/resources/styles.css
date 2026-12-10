@@ -1,0 +1,85 @@
+/* ===== Warna dengan kontras memadai (WCAG AA) ===== */
+html {
+  --lumo-primary-color: #1D4ED8;
+  --lumo-primary-text-color: #1D4ED8;
+  --lumo-primary-color-50pct: rgba(29, 78, 216, .5);
+  --lumo-primary-color-10pct: rgba(29, 78, 216, .1);
+  --lumo-success-color: #15803D;
+  --lumo-success-text-color: #15803D;
+  --lumo-error-color: #B91C1C;
+  --lumo-error-text-color: #B91C1C;
+}
+
+/* ===== Dasar ===== */
+body { background: #F8FAFC; }
+main { display: block; }
+.app-brand { font-size: 1.25rem; font-weight: 700; color: #1E3A8A; }
+.user-name { font-weight: 600; }
+.page-title { font-size: var(--lumo-font-size-xxl); margin: 0 0 .25rem; line-height: 1.2; }
+[role="main"] { box-sizing: border-box; }
+.muted { color: #4B5563; font-size: .9rem; }
+
+/* ===== Kartu halaman ===== */
+.page-card {
+  background: #fff; border-radius: 12px; padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 4px 16px rgba(0,0,0,.06);
+  width: 100%; max-width: 440px; box-sizing: border-box;
+}
+
+/* ===== Kartu ringkasan ===== */
+.summary-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; width: 100%; }
+.summary-card { background: #fff; border-radius: 12px; padding: 14px 16px; border-left: 5px solid #1D4ED8;
+  box-shadow: 0 1px 3px rgba(0,0,0,.1); display: flex; flex-direction: column; gap: 4px; }
+.summary-label { font-size: .8rem; color: #4B5563; }
+.summary-value { font-size: 1.25rem; font-weight: 700; }
+.summary-reviews { border-left-color: #7C3AED; } .summary-reviews .summary-value { color: #6D28D9; }
+.summary-matches { border-left-color: #0F766E; } .summary-matches .summary-value { color: #0F766E; }
+.summary-best { border-left-color: #15803D; } .summary-best .summary-value { color: #15803D; }
+
+/* ===== Skor kecocokan ===== */
+.score-badge { display: inline-block; border-radius: 999px; padding: 2px 12px; font-size: .85rem; font-weight: 700; }
+.score-high { background: #DCFCE7; color: #166534; }
+.score-mid { background: #FEF3C7; color: #92400E; }
+.score-low { background: #FEE2E2; color: #991B1B; }
+
+/* ===== Skill ===== */
+.skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill-chip { border: 1px solid #D1D5DB; background: #fff; border-radius: 6px; padding: 1px 8px; font-size: .8rem; }
+.skill-match { background: #FEF08A; border-color: #CA8A04; font-weight: 600; }
+.skill-gap { background: #FEE2E2; border-color: #B91C1C; color: #7F1D1D; }
+
+/* ===== Hasil review AI ===== */
+.result-list { margin: 0; padding-left: 1.25rem; }
+.result-plus li::marker { color: #15803D; }
+.result-minus li::marker { color: #B91C1C; }
+.result-todo li::marker { color: #1D4ED8; }
+
+/* ===== Kursor pointer ===== */
+vaadin-button, vaadin-menu-bar-item, vaadin-context-menu-item, vaadin-tab, vaadin-drawer-toggle,
+vaadin-side-nav-item, vaadin-upload-file button, vaadin-grid-sorter, vaadin-avatar, a, [role="button"] {
+  cursor: pointer;
+}
+vaadin-button[disabled], vaadin-button[aria-disabled="true"],
+vaadin-menu-bar-item[disabled], vaadin-context-menu-item[disabled] {
+  cursor: not-allowed;
+}
+
+/* ===== Dialog: header biru primer, footer abu-abu, tombol di kanan ===== */
+vaadin-dialog-overlay::part(header) { background: #2563EB; color: #fff; }
+vaadin-dialog-overlay::part(title),
+vaadin-dialog-overlay [slot="title"] { color: #fff; }
+vaadin-dialog-overlay::part(footer) {
+  background: #F3F4F6; border-top: 1px solid #E5E7EB;
+  justify-content: flex-end; gap: 8px;
+}
+.dialog-badge {
+  background: rgba(15, 23, 42, .4); color: #fff; border-radius: 999px;
+  padding: 2px 10px; font-size: .75rem; font-weight: 600;
+}
+
+/* ===== Loading indicator global: bar menyala di atas layar ===== */
+.v-loading-indicator {
+  height: 4px;
+  background: linear-gradient(90deg, #2563EB, #60A5FA);
+  box-shadow: 0 0 10px #2563EB, 0 0 4px #60A5FA;
+}
