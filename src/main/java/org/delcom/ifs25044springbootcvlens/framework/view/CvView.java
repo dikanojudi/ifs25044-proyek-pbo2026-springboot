@@ -24,11 +24,9 @@ import com.vaadin.flow.router.BeforeEnterEvent;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.router.RouteAlias;
 
-/** Dashboard CV milik pengguna yang sedang login. */
-@Route(value = "", layout = MainLayout.class)
-@RouteAlias(value = "dashboard", layout = MainLayout.class)
+/** Dashboard CV milik pengguna yang sedang login (URL: /dashboard; halaman publik ada di /). */
+@Route(value = "dashboard", layout = MainLayout.class)
 @PageTitle("CV Saya | CVLens")
 public class CvView extends VerticalLayout implements BeforeEnterObserver {
 
