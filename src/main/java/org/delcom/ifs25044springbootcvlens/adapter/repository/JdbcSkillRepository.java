@@ -55,10 +55,13 @@ public class JdbcSkillRepository implements ISkillRepository {
         return jdbc.query(SELECT + " WHERE LOWER(name) = LOWER(?)", MAPPER, name).stream().findFirst();
     }
 
-    @Override
+        @Override
     public int usageCount(int skillId) {
-        return jdbc.queryForObject("SELECT (SELECT COUNT(*) FROM cv_skills WHERE skill_id = ?)"
-                + " + (SELECT COUNT(*) FROM job_skills WHERE skill_id = ?)", Integer.class, skillId, skillId);
+        // queryForObject bertanda "bisa null" di Spring; requireNonNullElse menjamin hasil int yang aman.
+        return Objects.requireNonNullElse(jdbc.queryForObject(
+                "SELECT (SELECT COUNT(*) FROM cv_skills WHERE skill_id = ?)"
+                        + " + (SELECT COUNT(*) FROM job_skills WHERE skill_id = ?)",
+                Integer.class, skillId, skillId), 0);
     }
 
     @Override
