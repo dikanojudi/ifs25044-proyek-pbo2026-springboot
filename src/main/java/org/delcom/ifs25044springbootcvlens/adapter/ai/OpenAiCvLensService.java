@@ -123,17 +123,63 @@ public class OpenAiCvLensService implements ICvLensAiService {
 
     /** Mengambil choices[0].message.content dari respons chat completions. */
     @SuppressWarnings("unchecked")
-    String extractContent(String body) throws DomainException {
-        try {
-            Map<String, Object> root = (Map<String, Object>) MiniJson.parse(body);
-            List<Object> choices = (List<Object>) root.get("choices");
-            Map<String, Object> message = (Map<String, Object>) ((Map<String, Object>) choices.get(0)).get("message");
-            return (String) message.get("content");
-        } catch (ClassCastException | NullPointerException | IndexOutOfBoundsException
-                 | IllegalArgumentException e) {
-            throw new DomainException("Format respons AI tidak dikenali", e);
-        }
+   String extractContent(String body) throws DomainException {
+    Object parsed;
+
+    try {
+        parsed = MiniJson.parse(body);
+    } catch (IllegalArgumentException e) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali", e
+        );
     }
+
+    if (!(parsed instanceof Map<?, ?> root)) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali: respons bukan objek JSON"
+        );
+    }
+
+    Object choicesValue = root.get("choices");
+
+    if (!(choicesValue instanceof List<?> choices)
+            || choices.isEmpty()) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali: choices tidak tersedia"
+        );
+    }
+
+    Object firstChoice = choices.get(0);
+
+    if (!(firstChoice instanceof Map<?, ?> choice)) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali: pilihan tidak valid"
+        );
+    }
+
+    Object messageValue = choice.get("message");
+
+    if (!(messageValue instanceof Map<?, ?> message)) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali: message tidak tersedia"
+        );
+    }
+
+    Object contentValue = message.get("content");
+
+    // Content tidak tersedia harus menghasilkan null.
+    if (contentValue == null) {
+        return null;
+    }
+
+    if (!(contentValue instanceof String content)) {
+        throw new DomainException(
+                "Format respons AI tidak dikenali: content bukan teks"
+        );
+    }
+
+    return content;
+}
 
     // ------------------------------------------------------------------ parsing
     AiCvReview parseReview(String content) throws DomainException {
