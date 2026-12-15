@@ -152,8 +152,8 @@ class OpenAiCvLensServiceTest {
     void rejectsUnexpectedResponseShapes() {
         OpenAiCvLensService s = new OpenAiCvLensService("http://localhost:1", "k", "m");
         String[] bodies = {
-                "bukan json", "[]", "{}", "{\"choices\":[]}", "{\"choices\":[{}]}",
-                "{\"choices\":[{\"message\":{\"content\":5}}]}"
+        "bukan json", "[]", "{}", "{\"choices\":[]}", "{\"choices\":[5]}", "{\"choices\":[{}]}",
+        "{\"choices\":[{\"message\":{\"content\":5}}]}"
         };
         for (String body : bodies) {
             assertThatThrownBy(() -> s.extractContent(body))
