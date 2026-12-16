@@ -84,7 +84,10 @@ public final class AuthSession {
     }
 
     private static Integer parse(String value) {
-        int dot = value == null ? -1 : value.indexOf('.');
+        if (value == null) {
+            return null;
+        }
+        int dot = value.indexOf('.');
         if (dot <= 0) {
             return null;
         }

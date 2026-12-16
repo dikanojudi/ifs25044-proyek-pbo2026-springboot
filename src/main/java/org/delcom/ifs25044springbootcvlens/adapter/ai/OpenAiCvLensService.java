@@ -210,8 +210,11 @@ public class OpenAiCvLensService implements ICvLensAiService {
     /** Mengambil objek JSON pertama dari teks (toleran terhadap pembungkus markdown). */
     @SuppressWarnings("unchecked")
     private static Map<String, Object> parseObject(String content) throws DomainException {
-        int start = content == null ? -1 : content.indexOf('{');
-        int end = content == null ? -1 : content.lastIndexOf('}');
+        if (content == null) {
+            throw new DomainException("AI tidak mengembalikan data JSON");
+        }
+        int start = content.indexOf('{');
+        int end = content.lastIndexOf('}');
         if (start < 0 || end < start) {
             throw new DomainException("AI tidak mengembalikan data JSON");
         }

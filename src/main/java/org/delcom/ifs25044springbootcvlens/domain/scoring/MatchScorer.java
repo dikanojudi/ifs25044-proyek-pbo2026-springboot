@@ -31,6 +31,9 @@ public class MatchScorer {
             weighted += strategy.score(cv, job) * strategy.weight();
             totalWeight += strategy.weight();
         }
+        if (totalWeight <= 0) {
+            return 0;
+        }
         return (int) Math.round(weighted / totalWeight);
     }
 

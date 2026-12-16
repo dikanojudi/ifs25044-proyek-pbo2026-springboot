@@ -240,6 +240,13 @@ class DomainTest {
         assertThat(scorer.ruleScore(cv, job)).isEqualTo(25);
         assertThat(MatchScorer.defaultScorer().ruleScore(cv, job)).isBetween(0, 100);
 
+        ScoringStrategy noWeight = new ScoringStrategy() {
+            public String name() { return "tanpa-bobot"; }
+            public double weight() { return 0; }
+            public int score(Cv c, JobPosting j) { return 100; }
+        };
+        assertThat(new MatchScorer(List.of(noWeight)).ruleScore(cv, job)).isZero();
+
         assertThat(scorer.finalScore(100, 0)).isEqualTo(70);
         assertThat(scorer.finalScore(0, 100)).isEqualTo(30);
         assertThat(scorer.finalScore(50, 500)).isEqualTo(65);
